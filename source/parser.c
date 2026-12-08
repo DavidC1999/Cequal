@@ -185,7 +185,7 @@ static ParseNode* get_factor(TokenLL* tokens) {
 
         advance_token(tokens);
 
-        ParseNode* result = malloc(sizeof(ParseNode*));
+        ParseNode* result = malloc(sizeof(ParseNode));
         result->type = N_VARIABLE;
         result->line = line;
         result->variable_info.name = name;
@@ -262,7 +262,7 @@ static ParseNode* get_factor(TokenLL* tokens) {
         char* name = malloc(sizeof(char) * str_length);
         strcpy(name, tokens->current->string);
 
-        ParseNode* operand = malloc(sizeof(ParseNode*));
+        ParseNode* operand = malloc(sizeof(ParseNode));
         operand->type = N_VARIABLE;
         operand->line = tokens->current->line;
         operand->variable_info.name = name;
